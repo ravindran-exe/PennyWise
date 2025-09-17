@@ -39,11 +39,12 @@ export const createBudget = ({ name, amount }) => {
   );
 };
 
-export const createExpense = ({ name, amount, budgetId }) => {
+export const createExpense = ({ name, amount, budgetId, date }) => {
+  const expenseDate = date ? new Date(date).getTime() : Date.now();
   const newItem = {
     id: crypto.randomUUID(),
     name: name,
-    createdAt: Date.now(),
+    createdAt: expenseDate,
     amount: +amount,
     budgetId: budgetId,
   };
@@ -112,10 +113,27 @@ export const exportToCSV = (data, filename) => {
   document.body.removeChild(link);
 };
 
+export const updateExpense = ({ id, name, amount, budgetId, date }) => {
+  const existingExpenses = fetchData("expenses") ?? [];
+  const updatedExpenses = existingExpenses.map(expense => {
+    if (expense.id === id) {
+      return {
+        ...expense,
+        name: name || expense.name,
+        amount: amount !== undefined ? +amount : expense.amount,
+        budgetId: budgetId || expense.budgetId,
+        createdAt: date ? new Date(date).getTime() : expense.createdAt,
+      };
+    }
+    return expense;
+  });
+  return localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
+};
+
 export const prepareExpensesForExport = () => {
   const expenses = fetchData("expenses") ?? [];
   const budgets = fetchData("budgets") ?? [];
-  
+
   return expenses.map(expense => {
     const budget = budgets.find(b => b.id === expense.budgetId);
     return {
