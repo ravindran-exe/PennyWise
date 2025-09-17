@@ -47,6 +47,12 @@ const SyncSettings = ({ onClose }) => {
         setEmail('');
         setPassword('');
         setIsNewUser(false);
+
+        // Auto-refresh after successful sync setup
+        toast.info('Refreshing page to apply sync settings...');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
       }
     } catch (error) {
       toast.error(error.message);
@@ -71,6 +77,12 @@ const SyncSettings = ({ onClose }) => {
       if (result.success) {
         toast.success(result.message);
         setSyncSettings(getSyncSettings());
+
+        // Auto-refresh after disabling sync
+        toast.info('Refreshing page to apply changes...');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
       }
     } catch (error) {
       toast.error(error.message);
@@ -102,7 +114,12 @@ const SyncSettings = ({ onClose }) => {
       if (result.success && result.data) {
         setAppData(result.data);
         toast.success('Data downloaded from cloud!');
-        toast.info('Please refresh the page to see updated data');
+        toast.info('Refreshing page to show updated data...');
+
+        // Auto-refresh after successful sync
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
       }
     } catch (error) {
       toast.error('Failed to download data: ' + error.message);

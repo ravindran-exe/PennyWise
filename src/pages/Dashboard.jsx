@@ -21,6 +21,7 @@ import {
   waait,
   exportToCSV,
   prepareExpensesForExport,
+  updateExpense,
 } from "../helpers";
 
 // loader
@@ -66,6 +67,7 @@ export async function dashboardAction({ request }) {
         name: values.newExpense,
         amount: values.newExpenseAmount,
         budgetId: values.newExpenseBudget,
+        date: values.newExpenseDate,
       });
       return toast.success(`Expense ${values.newExpense} created!`);
     } catch (e) {
@@ -82,6 +84,21 @@ export async function dashboardAction({ request }) {
       return toast.success("Expense deleted!");
     } catch (e) {
       throw new Error("There was a problem deleting your expense.");
+    }
+  }
+
+  if (_action === "updateExpense") {
+    try {
+      updateExpense({
+        id: values.expenseId,
+        name: values.expenseName,
+        amount: values.expenseAmount,
+        budgetId: values.expenseBudget,
+        date: values.expenseDate,
+      });
+      return toast.success("Expense updated!");
+    } catch (e) {
+      throw new Error("There was a problem updating your expense.");
     }
   }
 }

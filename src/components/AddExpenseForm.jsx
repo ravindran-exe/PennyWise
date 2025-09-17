@@ -53,6 +53,15 @@ const AddExpenseForm = ({ budgets }) => {
               required
             />
           </div>
+          <div className="grid-xs">
+            <label htmlFor="newExpenseDate">Date (optional)</label>
+            <input
+              type="date"
+              name="newExpenseDate"
+              id="newExpenseDate"
+              title="Leave empty for today's date"
+            />
+          </div>
         </div>
         <div className="grid-xs" hidden={budgets.length === 1}>
           <label htmlFor="newExpenseBudget">Budget Category</label>

@@ -10,7 +10,7 @@ import Table from "../components/Table";
 import SearchFilter from "../components/SearchFilter";
 
 // helpers
-import { deleteItem, fetchData } from "../helpers";
+import { deleteItem, fetchData, updateExpense } from "../helpers";
 
 // loader
 export async function expensesLoader() {
@@ -33,6 +33,21 @@ export async function expensesAction({ request }) {
       return toast.success("Expense deleted!");
     } catch (e) {
       throw new Error("There was a problem deleting your expense.");
+    }
+  }
+
+  if (_action === "updateExpense") {
+    try {
+      updateExpense({
+        id: values.expenseId,
+        name: values.expenseName,
+        amount: values.expenseAmount,
+        budgetId: values.expenseBudget,
+        date: values.expenseDate,
+      });
+      return toast.success("Expense updated!");
+    } catch (e) {
+      throw new Error("There was a problem updating your expense.");
     }
   }
 }
