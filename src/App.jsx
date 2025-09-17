@@ -17,6 +17,7 @@ import ExpensesPage, {
   expensesAction,
   expensesLoader,
 } from "./pages/ExpensesPage";
+import CalendarPage, { calendarLoader } from "./pages/CalendarPage";
 
 const router = createBrowserRouter([
   {
@@ -50,6 +51,12 @@ const router = createBrowserRouter([
         element: <ExpensesPage />,
         loader: expensesLoader,
         action: expensesAction,
+        errorElement: <Error />,
+      },
+      {
+        path: "calendar",
+        element: <CalendarPage />,
+        loader: calendarLoader,
         errorElement: <Error />,
       },
       {

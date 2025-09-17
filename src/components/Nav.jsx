@@ -1,7 +1,6 @@
 import { Form, NavLink } from "react-router-dom"
-import { TrashIcon, CloudIcon } from '@heroicons/react/24/solid'
+import { TrashIcon, CloudIcon, CalendarIcon } from '@heroicons/react/24/solid'
 import { useState } from 'react'
-import logo from '../assets/logo.svg'
 import ThemeToggle from './ThemeToggle'
 import SyncSettings from './SyncSettings'
 
@@ -15,7 +14,7 @@ const Nav = ({ userName }) => {
           to="/"
           aria-label="Go to home"
         >
-          <img src={logo} alt="PennyWise Logo" height={32} width={32} />
+          <img src="/favicon.svg" alt="PennyWise Logo" height={28} width={28} />
           <span>PennyWise</span>
         </NavLink>
         <div className="nav-controls">
@@ -32,6 +31,10 @@ const Nav = ({ userName }) => {
               </button>
               <NavLink to="/expenses" className="nav-link">
                 All Expenses
+              </NavLink>
+              <NavLink to="/calendar" className="nav-link">
+                <CalendarIcon width={16} />
+                Calendar
               </NavLink>
               <Form
                 method="post"
